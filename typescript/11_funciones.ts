@@ -31,21 +31,54 @@ console.log(`¿Puede atacar? ${autorizado ? "Sí" : "No"}`);
 
 function calcularBalance(produccion: number, consumo: number, horas: number):
 {
-    balanceProrHora: number;
+    balancePorHora: number;
     balanceTotal: number;
     superavit: boolean;
     observaciones: string;
 } {
-    const balanceProrHora: number = produccion - consumo;
-    const balanceTotal: number = balanceProrHora * horas;
+    const balancePorHoraCalculado: number = produccion - consumo;
+    const balanceTotal: number = balancePorHoraCalculado * horas;
     const superavit: boolean = produccion > consumo;
-    const observaciones: string = superavit ? "Hay superávit de energía" : "No hay superávit de energía";
-    return { balanceProrHora, balanceTotal, superavit, observaciones: superavit ?"Producción excede el consumo" : "Consumo excede la producción" };
+    const observaciones: string = superavit ? "Producción excede el consumo" : "Consumo excede la producción";
+    return { balancePorHora: balancePorHoraCalculado,
+        balanceTotal,
+        superavit,
+        observaciones
+    };
 }
 
 const balance= calcularBalance(1000, 800, 24);
 console.log(balance);
-console.log(`Balance por hora: ${balance.balanceProrHora} kWh`);
+console.log(`Balance por hora: ${balance.balancePorHora} kWh`);
 console.log(`Balance total en 24 horas: ${balance.balanceTotal} kWh`);
 console.log(`¿Hay superávit? ${balance.superavit ? "Sí" : "No"}`);
 
+interface EstadoVuelo {
+    energia: number;
+    consumo: number;
+    reserva: number;
+    temperatura: number;
+    incrementoTecnico: number;
+}
+
+function evaluarEstadoVuelo(estado: EstadoVuelo): string {
+    const { energia, consumo, reserva, temperatura, incrementoTecnico } = estado;
+    const puedeAtacar = energia - consumo >= reserva && temperatura <= 100 + incrementoTecnico;
+
+    if (puedeAtacar) {
+        return "Vuelo seguro y listo para atacar.";
+    } else {
+        return "Alerta de energía o temperatura. No se puede atacar.";
+    }
+}
+
+const estadoActual: EstadoVuelo = {
+    energia: 7000,
+    consumo: 3000,
+    reserva: 1000,
+    temperatura: 90,
+    incrementoTecnico: 5
+};
+
+const mensajeEstado: string = evaluarEstadoVuelo(estadoActual);
+console.log(mensajeEstado);
