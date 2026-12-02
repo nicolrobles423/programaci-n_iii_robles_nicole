@@ -1,0 +1,23 @@
+{
+  "name": "programacion_iii_git",
+  "version": "1.0.0",
+  "description": "Repositorio de la materia **Programación III**, donde se recopilan prácticas, ejercicios y proyectos desarrollados a lo largo del curso.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicolrobles423/programaci-n_iii_robles_nicole.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nicolrobles423/programaci-n_iii_robles_nicole/issues"
+  },
+  "homepage": "https://github.com/nicolrobles423/programaci-n_iii_robles_nicole#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
