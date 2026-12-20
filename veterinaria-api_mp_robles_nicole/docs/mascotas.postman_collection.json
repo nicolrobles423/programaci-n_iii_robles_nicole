@@ -1,0 +1,471 @@
+{
+  "info": {
+    "name": "Mascotas - Patitas Felices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Listar todas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Registrar una nueva",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url_api}}/mascotas",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"PAT-4455\",\n  \"especie\": \"Gato\",\n  \"nombre\": \"Nala\",\n  \"anioNacimiento\": 2023,\n  \"color\": \"Gris\",\n  \"costoConsulta\": 22.5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3. Código repetido — debe responder 409 Conflict",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url_api}}/mascotas",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"PAT-1234\",\n  \"especie\": \"Perro\",\n  \"nombre\": \"Toby\",\n  \"anioNacimiento\": 2021,\n  \"color\": \"Negro\",\n  \"costoConsulta\": 25\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4. Código con formato inválido — 400 con el mensaje del @Matches",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url_api}}/mascotas",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"12-ABCD\",\n  \"especie\": \"Perro\",\n  \"nombre\": \"Toby\",\n  \"anioNacimiento\": 2021,\n  \"color\": \"Negro\",\n  \"costoConsulta\": 25\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. Campo que nadie declaró — 400 por forbidNonWhitelisted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url_api}}/mascotas",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"PAT-7788\",\n  \"especie\": \"Perro\",\n  \"nombre\": \"Toby\",\n  \"anioNacimiento\": 2021,\n  \"color\": \"Blanco\",\n  \"costoConsulta\": 25,\n  \"descuentoSecreto\": 9999\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "6. Varios errores a la vez — el 400 los lista TODOS",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url_api}}/mascotas",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"nope\",\n  \"especie\": \"X\",\n  \"nombre\": \"\",\n  \"anioNacimiento\": 1800,\n  \"color\": \"ab\",\n  \"costoConsulta\": -5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "7. Filtrar por especie",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas?especie=Perro",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ],
+          "query": [
+            {
+              "key": "especie",
+              "value": "Perro"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Rango de años + solo vacunadas, ordenado por costo descendente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas?anioMin=2018&anioMax=2023&vacunada=true&ordenarPor=costoConsulta&orden=DESC",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ],
+          "query": [
+            {
+              "key": "anioMin",
+              "value": "2018"
+            },
+            {
+              "key": "anioMax",
+              "value": "2023"
+            },
+            {
+              "key": "vacunada",
+              "value": "true"
+            },
+            {
+              "key": "ordenarPor",
+              "value": "costoConsulta"
+            },
+            {
+              "key": "orden",
+              "value": "DESC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Búsqueda libre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas?buscar=mich",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ],
+          "query": [
+            {
+              "key": "buscar",
+              "value": "mich"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. ordenarPor inválido — 400 por el @IsIn",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas?ordenarPor=color",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas"
+          ],
+          "query": [
+            {
+              "key": "ordenarPor",
+              "value": "color"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Resumen agregado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas/resumen",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas",
+            "resumen"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Buscar por código",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas/codigo/pat1234",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas",
+            "codigo",
+            "pat1234"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. PATCH: subir el costo y marcarla como vacunada",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url_api}}/mascotas/{{id}}",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas",
+            "{{id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"costoConsulta\": 28,\n  \"vacunada\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Antes de ejecutar, pon en la variable de colección 'id' un id real tomado del paso 1."
+      }
+    },
+    {
+      "name": "14. PUT con el objeto completo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url_api}}/mascotas/{{id}}",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas",
+            "{{id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"PAT-1234\",\n  \"especie\": \"Perro\",\n  \"nombre\": \"Max\",\n  \"anioNacimiento\": 2020,\n  \"color\": \"Dorado\",\n  \"costoConsulta\": 27,\n  \"vacunada\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Antes de ejecutar, pon en la variable de colección 'id' un id real tomado del paso 1."
+      }
+    },
+    {
+      "name": "15. PUT incompleto — 400: PUT exige todos los campos",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url_api}}/mascotas/{{id}}",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas",
+            "{{id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"costoConsulta\": 27\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Antes de ejecutar, pon en la variable de colección 'id' un id real tomado del paso 1."
+      }
+    },
+    {
+      "name": "16. id que no es UUID — 400 de ParseUUIDPipe",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas/abc",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas",
+            "abc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "17. UUID válido pero inexistente — 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas/00000000-0000-4000-8000-000000000000",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas",
+            "00000000-0000-4000-8000-000000000000"
+          ]
+        }
+      }
+    },
+    {
+      "name": "18. Eliminar — 204 sin cuerpo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/mascotas/{{id}}",
+          "host": [
+            "{{url_api}}"
+          ],
+          "path": [
+            "mascotas",
+            "{{id}}"
+          ]
+        },
+        "description": "Antes de ejecutar, pon en la variable de colección 'id' un id real tomado del paso 1."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url_api",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "id",
+      "value": "PEGA-AQUI-UN-ID"
+    }
+  ]
+}
