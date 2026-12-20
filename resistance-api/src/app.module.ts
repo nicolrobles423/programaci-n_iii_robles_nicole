@@ -2,6 +2,10 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { PracticaModule } from './practica/practica.module';
+import { VehiculosController } from './vehiculos/vehiculos.controller';
+import { VehiculosService } from './vehiculos/vehiculos.service';
+import { VehiculosModule } from './vehiculos/vehiculos.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,8 +19,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'resistance-api',
     }),
+    PracticaModule,
+    VehiculosModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, VehiculosController],
+  providers: [AppService, VehiculosService],
 })
 export class AppModule {}
