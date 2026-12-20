@@ -1,0 +1,28 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { getRepositoryToken } from '@nestjs/typeorm';
+import { PostsService } from './posts.service';
+import { Post } from './post.entity';
+import { Category } from '../categories/category.entity';
+import { User } from '../users/user.entity';
+
+describe('PostsService', () => {
+  let service: PostsService;
+
+  beforeEach(async () => {
+    // Repositorios falsos: la prueba no necesita conectarse a PostgreSQL.
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        PostsService,
+        { provide: getRepositoryToken(Post), useValue: {} },
+        { provide: getRepositoryToken(Category), useValue: {} },
+        { provide: getRepositoryToken(User), useValue: {} },
+      ],
+    }).compile();
+
+    service = module.get<PostsService>(PostsService);
+  });
+
+  it('should be defined', () => {
+    expect(service).toBeDefined();
+  });
+});
