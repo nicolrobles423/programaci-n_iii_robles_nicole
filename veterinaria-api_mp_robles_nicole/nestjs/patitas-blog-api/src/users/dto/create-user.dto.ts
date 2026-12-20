@@ -23,8 +23,8 @@ export class CreateUserDto {
   password: string;
 
   @IsOptional()
-  @IsIn(['user', 'veterinario', 'admin'], {
-    message: 'El rol debe ser user, veterinario o admin',
+  @IsIn(['user', 'veterinario', 'admin', 'readonly'], {
+    message: 'El rol debe ser user, veterinario, admin o readonly',
   })
   role?: string;
 
